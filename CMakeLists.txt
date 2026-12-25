@@ -16,7 +16,13 @@ add_library(rosterflow_core STATIC
     src/logger.cpp
 )
 target_include_directories(rosterflow_core PUBLIC include)
-target_compile_options(rosterflow_core PRIVATE -Wall -Wextra -Wpedantic)
+
+if(MSVC)
+    set(ROSTERFLOW_WARNINGS /W4 /permissive-)
+else()
+    set(ROSTERFLOW_WARNINGS -Wall -Wextra -Wpedantic)
+endif()
+target_compile_options(rosterflow_core PRIVATE ${ROSTERFLOW_WARNINGS})
 
 find_package(Threads QUIET)
 if(Threads_FOUND)
@@ -28,7 +34,7 @@ endif()
 # ---------------------------------------------------------------------------
 add_executable(rosterflow src/main.cpp)
 target_link_libraries(rosterflow PRIVATE rosterflow_core)
-target_compile_options(rosterflow PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(rosterflow PRIVATE ${ROSTERFLOW_WARNINGS})
 
 # Start-up data lives next to the binary so the app works from the build dir.
 file(COPY ${CMAKE_SOURCE_DIR}/data DESTINATION ${CMAKE_BINARY_DIR})
@@ -40,6 +46,10 @@ include(CTest)
 if(BUILD_TESTING)
     add_executable(rosterflow_tests tests/roster_tests.cpp)
     target_link_libraries(rosterflow_tests PRIVATE rosterflow_core)
-    target_compile_options(rosterflow_tests PRIVATE -Wall -Wextra)
+    if(MSVC)
+        target_compile_options(rosterflow_tests PRIVATE /W4)
+    else()
+        target_compile_options(rosterflow_tests PRIVATE -Wall -Wextra)
+    endif()
     add_test(NAME rosterflow_tests COMMAND rosterflow_tests)
 endif()
