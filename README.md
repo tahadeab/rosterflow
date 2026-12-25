@@ -1,5 +1,8 @@
 # RosterFlow — Team Roster Management System
 
+[![CI](https://github.com/tahadeab/rosterflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/rosterflow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tahadeab/rosterflow?style=flat&logo=github)](https://github.com/tahadeab/rosterflow/releases/latest)
+
 **RosterFlow** is a practical command-line roster management system built with modern C++. It demonstrates how core data structures can support a real team-management workflow instead of remaining isolated classroom examples.
 
 ## Practical Purpose
