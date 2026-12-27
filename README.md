@@ -3,7 +3,34 @@
 [![CI](https://github.com/tahadeab/rosterflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/rosterflow/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tahadeab/rosterflow?style=flat&logo=github)](https://github.com/tahadeab/rosterflow/releases/latest)
 
+> **In 30 seconds:** a C++17 CLI that manages a team roster (CSV-backed) using a doubly linked list, a stable priority queue and an undo stack — with input validation and unit tests. Build with CMake in three commands and run the `rosterflow` binary (Windows/macOS/Linux binaries are attached to [Releases](https://github.com/tahadeab/rosterflow/releases/latest)).
+
 **RosterFlow** is a practical command-line roster management system built with modern C++. It demonstrates how core data structures can support a real team-management workflow instead of remaining isolated classroom examples.
+
+### Sample session
+
+```text
+$ ./build/rosterflow
+==============================================================================
+RosterFlow | Team Roster Management System
+------------------------------------------
+ Roster                Views                 Data
+  1. List roster         6. Priority queue     10. Save now
+  2. Add player          7. Next pick          11. Reload file
+  3. Edit player         8. Squad stats        12. Export report
+  4. Remove player       9. Search / filter    13. Import CSV
+  5. Set priority        14. Undo last add     15. Integrity check
+  0. Exit (auto-saves)
+==============================================================================
+> 7
+Next pick: #4 Ronald Araújo (Defender, priority 1)
+> 8
+Squad statistics
+------------------------
+Players       : 5
+Youngest      : #8 Pedri
+Oldest        : #9 Robert Lewandowski
+```
 
 ## Practical Purpose
 
